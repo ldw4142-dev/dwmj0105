@@ -61,6 +61,16 @@ h2{font-size:16px;margin:4px 0 8px;color:#5a7d00}
 .bar{margin:10px 0}.bn{font-size:14px;font-weight:700}.bn small{font-weight:400;color:#666}.bt{display:flex;height:16px;background:#f1f1f1;border-radius:4px;overflow:hidden;margin:3px 0}.bt span{display:block;height:100%}.bv{font-size:12.5px;color:#444}.bno{font-size:12.5px;color:#a33;background:#fbeaea;border-radius:4px;padding:3px 6px;margin-top:3px}
 .lg2{font-size:12px;color:#555}.lg2 i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 6px}
 .tips{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.ck{position:relative}.svd{position:absolute;right:10px;top:6px;font-size:11.5px;color:#1e8e3e;opacity:0;transition:opacity .3s}.svd.show{opacity:1}
+.inkbar{display:flex;align-items:flex-start;gap:8px;margin-top:6px;flex-wrap:wrap}.inkbtn{border:1px solid #bbb;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.inkthumb{max-width:100%;max-height:140px;border:1px dashed #ccc;border-radius:8px;background:#fffef6;cursor:pointer}
+.inkov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+.inkbox{background:#fff;border-radius:14px;width:min(980px,100%);height:min(760px,100%);display:flex;flex-direction:column;padding:10px;gap:8px}
+.inktop{display:flex;justify-content:space-between;gap:8px;font-size:15px}.inkst{font-size:13px;color:#888;white-space:nowrap}.inkst.ok{color:#1e8e3e}
+.inktools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.inktools button{border:1px solid #bbb;background:#fff;border-radius:8px;padding:8px 10px;font-size:14px;cursor:pointer}.inktools button.on{border-color:#1e8e3e;background:#eaf6e4;font-weight:700}
+.inktools .done{margin-left:auto;background:#1e8e3e;color:#fff;border-color:#1e8e3e;font-weight:700}.cols{display:flex;gap:6px}.col{width:30px;height:30px;border-radius:50%!important;padding:0!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #bbb}.col.on{box-shadow:0 0 0 3px #1e8e3e}
+.inkwrap{flex:1;border:1px solid #ddd;border-radius:10px;background:#fffef6 repeating-linear-gradient(#fffef6 0 39px,#e8e4d0 39px 40px);touch-action:none;overflow:hidden}.inkwrap canvas{display:block;touch-action:none}
+.inkhelp{font-size:12px;color:#777}
 </style></head><body>
 <header><div class="hrow"><button id="back" class="back" hidden>← 처음으로</button><div><h1 id="htitle">법조타운 59㎡ 유상옵션 선택기</h1><p id="hsub">옵션 금액을 계산할 타입을 고르거나, 아래 체크리스트·대출 정리를 열어 보세요.</p></div></div></header>
 <main>
@@ -314,21 +324,68 @@ function drawCheck(){
  let h=`<div class="seg">${ORDER.map(k=>`<button data-k="${k}" class="${k==CK?'on':''}">${T[k].name}</button>`).join('')}</div>`;
  h+=`<div class="ckhead"><span id="ckcount"></span><button id="ckshare">메모 복사·공유</button></div>`;
  secs.forEach(s=>{h+=`<h2 class="ckh">${s.h}</h2>`;s.items.forEach(([id,t,tip])=>{n++;const on=!!st.c[id];if(on)done++;
-  h+=`<div class="ck ${on?'done':''}" data-id="${id}"><label class="ckl"><input type="checkbox" ${on?'checked':''}><span><b>${esc(t)}</b>${tip?`<small>${esc(tip)}</small>`:''}</span></label><textarea rows="1" placeholder="메모 (답, 상담사 이름, 날짜)">${esc(st.m[id]||'')}</textarea></div>`})});
- h+=`<h2 class="ckh">자유 메모</h2><textarea id="free" rows="6" placeholder="자유롭게 적어 두세요 (사진 번호, 느낀 점 등)">${esc(st.free||'')}</textarea>
+  h+=`<div class="ck ${on?'done':''}" data-id="${id}"><label class="ckl"><input type="checkbox" ${on?'checked':''}><span><b>${esc(t)}</b>${tip?`<small>${esc(tip)}</small>`:''}</span></label><textarea rows="1" placeholder="메모 (답, 상담사 이름, 날짜) · 아이패드는 펜으로 바로 써도 글자로 바뀌어요">${esc(st.m[id]||'')}</textarea></div>`})});
+ h+=`<h2 class="ckh">자유 메모</h2><div id="freebox" class="ck"><textarea id="free" rows="6" placeholder="자유롭게 적어 두세요 (사진 번호, 느낀 점 등)">${esc(st.free||'')}</textarea></div>
  <div class="note">· 상담 내용은 참고용이고 공고문이 우선이에요. 중요한 답은 상담사 이름과 날짜를 같이 적어 두세요.<br>· 최종 결정 전에는 LH 콜센터(1600-1004), 주택전시관(031-528-2224), 청약홈 청약자격확인으로 다시 확인하세요.<br>· 저장은 이 휴대폰(브라우저) 안에만 돼요. 다른 사람과 나누려면 "메모 복사·공유"를 누르세요.</div>`;
  const box=document.getElementById('check');box.innerHTML=h;
  const cnt=()=>{const s=ld(ckey(),{c:{}});const d=Object.values(s.c||{}).filter(Boolean).length;document.getElementById('ckcount').textContent=`${T[CK].name} · 확인 ${d}/${n}`};cnt();
  box.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{CK=b.dataset.k;sv('chk_type',CK);drawCheck()});
  const save=fn=>{const s=ld(ckey(),{c:{},m:{},free:''});s.c=s.c||{};s.m=s.m||{};fn(s);sv(ckey(),s)};
- box.querySelectorAll('.ck').forEach(el=>{const id=el.dataset.id,cb=el.querySelector('input'),ta=el.querySelector('textarea');
+ box.querySelectorAll('.ck[data-id]').forEach(el=>{const id=el.dataset.id,cb=el.querySelector('input'),ta=el.querySelector('textarea');
   cb.onchange=()=>{save(s=>s.c[id]=cb.checked);el.classList.toggle('done',cb.checked);cnt()};
-  ta.oninput=()=>{save(s=>s.m[id]=ta.value);grow(ta)};grow(ta)});
- const fr=document.getElementById('free');fr.oninput=()=>save(s=>s.free=fr.value);
+  ta.oninput=()=>{save(s=>s.m[id]=ta.value);grow(ta);savedMark(el)};grow(ta);inkUI(el,CK+':'+id,el.querySelector('b').textContent)});
+ const fr=document.getElementById('free'),fb=document.getElementById('freebox');fr.oninput=()=>{save(s=>s.free=fr.value);savedMark(fb)};inkUI(fb,CK+':free','자유 메모');
  document.getElementById('ckshare').onclick=()=>{const s=ld(ckey(),{c:{},m:{},free:''});let tx=`[${T[CK].name} 모델하우스 체크리스트]\n`;
-  CL(CK).forEach(sec=>{tx+=`\n■ ${sec.h}\n`;sec.items.forEach(([id,t])=>{tx+=`${s.c&&s.c[id]?'☑':'☐'} ${t}${s.m&&s.m[id]?'\n   → '+s.m[id]:''}\n`})});
+  CL(CK).forEach(sec=>{tx+=`\n■ ${sec.h}\n`;sec.items.forEach(([id,t])=>{tx+=`${s.c&&s.c[id]?'☑':'☐'} ${t}${s.m&&s.m[id]?'\n   → '+s.m[id]:''}${hasInk(CK+':'+id)?'\n   → (손글씨 메모 있음)':''}\n`})});
   if(s.free)tx+=`\n■ 자유 메모\n${s.free}\n`;shareText(tx)};
 }
+// ----- 자동저장 표시 + 손글씨 메모 (아이패드·애플펜슬) -----
+function savedMark(el){let m=el.querySelector(':scope > .svd');if(!m){m=document.createElement('div');m.className='svd';el.appendChild(m)}
+ m.textContent='저장됨 ✓';m.classList.add('show');clearTimeout(m._h);m._h=setTimeout(()=>m.classList.remove('show'),1500)}
+function inkGet(k){try{return localStorage.getItem('ink:'+k)}catch(e){return null}}
+function inkSet(k,v){try{if(v)localStorage.setItem('ink:'+k,v);else localStorage.removeItem('ink:'+k);return true}catch(e){toast('저장 공간이 꽉 찼어요. 오래된 손글씨를 지워 주세요');return false}}
+function inkUI(holder,k,title){ // holder 안에 [손글씨] 버튼 + 미리보기
+ let bar=holder.querySelector(':scope > .inkbar');if(!bar){bar=document.createElement('div');bar.className='inkbar';holder.appendChild(bar)}
+ const img=inkGet(k);
+ bar.innerHTML=`<button class="inkbtn" type="button">✍️ ${img?'손글씨 고치기':'손글씨로 쓰기'}</button>${img?`<img class="inkthumb" src="${img}" alt="손글씨 메모">`:''}`;
+ const open=()=>openInk(k,title,()=>inkUI(holder,k,title));
+ bar.querySelector('.inkbtn').onclick=open;const t=bar.querySelector('.inkthumb');if(t)t.onclick=open;
+}
+function hasInk(k){return !!inkGet(k)}
+function openInk(k,title,done){
+ const ov=document.createElement('div');ov.className='inkov';
+ ov.innerHTML=`<div class="inkbox"><div class="inktop"><b>${esc(title)}</b><span class="inkst">자동 저장돼요</span></div>
+ <div class="inktools"><button data-t="pen" class="on">✏️ 펜</button><button data-t="eraser">🧽 지우개</button>
+ <span class="cols">${['#222','#1f5fd1','#d33'].map((c,i)=>`<button data-c="${c}" class="col ${i?'':'on'}" style="background:${c}"></button>`).join('')}</span>
+ <button data-a="undo">↶ 되돌리기</button><button data-a="clear">전체 지우기</button><button data-a="done" class="done">완료</button></div>
+ <div class="inkwrap"><canvas></canvas></div><div class="inkhelp">애플펜슬로 쓰면 펜 압력이 반영돼요. 손바닥이 닿아도 펜을 쓰는 동안은 그려지지 않아요. 글자로 바꾸려면 메모칸에 바로 쓰세요(아이패드 손글씨 입력).</div></div>`;
+ document.body.appendChild(ov);document.body.style.overflow='hidden';
+ const cv=ov.querySelector('canvas'),wrap=ov.querySelector('.inkwrap'),st=ov.querySelector('.inkst');
+ const dpr=Math.min(window.devicePixelRatio||1,2);let W=wrap.clientWidth,H=wrap.clientHeight;
+ cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.lineCap='round';ctx.lineJoin='round';
+ let tool='pen',color='#222',hist=[],pen=false,drawing=false,last=null;
+ const snap=()=>{hist.push(ctx.getImageData(0,0,cv.width,cv.height));if(hist.length>30)hist.shift()};
+ const old=inkGet(k);if(old){const im=new Image();im.onload=()=>{const sc=Math.min(1,W/(im.width/dpr));ctx.drawImage(im,0,0,im.width/dpr*sc,im.height/dpr*sc)};im.src=old}
+ const save=()=>{const blank=!ctx.getImageData(0,0,cv.width,cv.height).data.some((v,i)=>i%4==3&&v);
+  if(inkSet(k,blank?null:cv.toDataURL('image/png'))){st.textContent='저장됨 ✓';st.classList.add('ok');clearTimeout(st._h);st._h=setTimeout(()=>{st.textContent='자동 저장돼요';st.classList.remove('ok')},1500)}};
+ const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')pen=true;if(pen&&e.pointerType==='touch')return;
+  e.preventDefault();cv.setPointerCapture(e.pointerId);snap();drawing=true;last=pos(e);dot(e)});
+ const dot=e=>{const [x,y]=pos(e);const p=e.pressure&&e.pointerType==='pen'?e.pressure:0.5;
+  ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=color;
+  ctx.lineWidth=tool==='eraser'?22:(e.pointerType==='pen'?1+p*4:2.6);ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(x+0.01,y+0.01);ctx.stroke();last=[x,y]};
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;if(pen&&e.pointerType==='touch')return;e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(dot)});
+ const end=e=>{if(!drawing)return;drawing=false;save()};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t;ov.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))});
+ ov.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{color=b.dataset.c;tool='pen';ov.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));ov.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t==='pen'))});
+ ov.querySelector('[data-a=undo]').onclick=()=>{const h=hist.pop();if(h){ctx.putImageData(h,0,0);save()}else toast('되돌릴 게 없어요')};
+ ov.querySelector('[data-a=clear]').onclick=()=>{snap();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();save()};
+ ov.querySelector('[data-a=done]').onclick=()=>{save();ov.remove();document.body.style.overflow='';done&&done()};
+}
+
 function grow(ta){ta.style.height='auto';ta.style.height=Math.max(ta.scrollHeight,38)+'px'}
 function shareText(tx){if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(()=>toast('복사했어요. 카톡 등에 붙여넣기 하세요')).catch(()=>toast('복사가 안 됐어요'))}else toast('이 브라우저는 복사를 지원하지 않아요')}
 // ----- 대출 -----
@@ -392,7 +449,7 @@ function openLoan(){
  const cnt=()=>{const s=ld('loan_q',{c:{}});document.getElementById('lqc').textContent=`확인 ${Object.values(s.c).filter(Boolean).length}/${LQ.length}`};cnt();
  lq.querySelectorAll('.ck').forEach(el=>{const id=el.dataset.id,cb=el.querySelector('input'),ta=el.querySelector('textarea');
   cb.onchange=()=>{const s=ld('loan_q',{c:{},m:{}});s.c[id]=cb.checked;sv('loan_q',s);el.classList.toggle('done',cb.checked);cnt()};
-  ta.oninput=()=>{const s=ld('loan_q',{c:{},m:{}});s.m[id]=ta.value;sv('loan_q',s);grow(ta)};grow(ta)});
+  ta.oninput=()=>{const s=ld('loan_q',{c:{},m:{}});s.m[id]=ta.value;sv('loan_q',s);grow(ta);savedMark(el)};grow(ta);inkUI(el,'loan:'+id,el.querySelector('b').textContent)});
  document.getElementById('lqshare').onclick=()=>{const s=ld('loan_q',{c:{},m:{}});shareText('[은행·LH에 물어볼 것]\n'+LQ.map(([id,t])=>`${s.c[id]?'☑':'☐'} ${t}${s.m[id]?'\n   → '+s.m[id]:''}`).join('\n'))};
 }
 
