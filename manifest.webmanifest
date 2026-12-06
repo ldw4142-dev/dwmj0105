@@ -1,6 +1,6 @@
 {
- "name": "S3 59A 유상옵션 선택기",
- "short_name": "59A 옵션",
+ "name": "법조타운 59㎡ 유상옵션 선택기",
+ "short_name": "59 옵션",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
