@@ -60,6 +60,10 @@ h2{font-size:16px;margin:4px 0 8px;color:#5a7d00}
 .sn{flex:none;min-width:30px;height:30px;border-radius:15px;background:#1e8e3e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;padding:0 6px}.step.alt .sn{background:#2a6fdb}.step.good .sn{background:#f0a000}
 .bar{margin:10px 0}.bn{font-size:14px;font-weight:700}.bn small{font-weight:400;color:#666}.bt{display:flex;height:16px;background:#f1f1f1;border-radius:4px;overflow:hidden;margin:3px 0}.bt span{display:block;height:100%}.bv{font-size:12.5px;color:#444}.bno{font-size:12.5px;color:#a33;background:#fbeaea;border-radius:4px;padding:3px 6px;margin-top:3px}
 .lg2{font-size:12px;color:#555}.lg2 i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 6px}
+.sr{display:inline;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline dotted #8db020 2px;text-underline-offset:3px;cursor:pointer;text-align:left}.sr i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#8db020;border-radius:8px;padding:1px 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.srov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;justify-content:center}.srbox{background:#fff;width:min(640px,100%);max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));font-size:14.5px;line-height:1.6}
+.srtop{display:flex;justify-content:space-between;gap:10px;font-size:16px;margin-bottom:6px}.srx{border:0;background:#eee;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer;flex:none}
+.srf{background:#f1f6e3;border-radius:8px;padding:7px 9px;margin-top:8px;font-size:13.5px}.srl a{display:block;margin-top:6px;color:#1f5fd1;font-size:13.5px;word-break:break-all}.srd{font-size:12px;color:#777;margin-top:6px}
 .tips{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
 .ck{position:relative}.svd{position:absolute;right:10px;top:6px;font-size:11.5px;color:#1e8e3e;opacity:0;transition:opacity .3s}.svd.show{opacity:1}
 .inkbar{display:flex;align-items:flex-start;gap:8px;margin-top:6px;flex-wrap:wrap}.inkbtn{border:1px solid #bbb;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
@@ -88,7 +92,7 @@ h2{font-size:16px;margin:4px 0 8px;color:#5a7d00}
 <div class="planwrap" id="planwrap"><img id="planimg" alt="옵션 평면도"></div>
 <div class="legend"><b style="background:#d33"></b>미선택<b style="background:#1e8e3e"></b>선택함<b style="background:#2a6fdb"></b>무상 선택</div>
 <div class="presets">
-<button data-p="min">최소형</button><button data-p="mid">실속형</button><button data-p="pop">많이 고르는 묶음</button><button data-p="full">풀옵션 예시</button><button class="reset" data-p="none">전체 해제</button>
+<button data-p="min">최소형</button><button data-p="mid">실속형</button><button data-p="pop">추천 묶음 예시</button><button data-p="full">풀옵션 예시</button><button class="reset" data-p="none">전체 해제</button>
 </div>
 </div>
 <div id="list"></div>
@@ -136,8 +140,8 @@ return [
 {id:'7',n:'7',t:'침실2·3',type:'multi',imgs:['g7'],o:[['7-1','침실2 붙박이장',q('7-1')],['7-2','침실3 붙박이장',q('7-2')],['7-3','통합 슬라이딩 붙박이장 (공간확장형 전용)',q('7-3')],['7-4','학습특화형 (침실3 + 멀티공간 + 슬라이딩도어 + 복도 팬트리)',q('7-4')]]},
 {id:'8',n:'8',t:'바닥재 (집 전체)',type:'one',imgs:['loc8|위치: 노란 원 (집 전체 바닥에 적용)','liv|'+t.livcap],desc:`팸플릿에 기본형/선택 비교 그림이 없는 옵션이에요. 선택 안 하면 기본 강화합판마루예요. 륨카펫은 쿠션감 있는 바닥재, 광폭 마루는 폭이 넓은 마루예요. ${mh} 바닥을 직접 보세요.`,o:[['8-1','륨카펫(6mm)',0],['8-2','광폭 강화합판마루',q('8-2')]]},
 {id:'9',n:'9',t:'스톤패널 (거실·주방·복도 벽)',type:'one',imgs:['loc9|위치: 노란 원 (거실 아트월, 주방/식당, 복도 벽)','liv|'+t.livcap+': 벽 패널 참고'],desc:`팸플릿에 기본형/선택 비교 그림이 없는 옵션이에요. 기본은 거실 1면 아트월(포세린타일)이고, 선택하면 거실·주방·복도 벽에 스톤패널을 붙여요. A는 단색, B는 무늬라 ${mh}에서 실물을 보세요.`,o:[['9-1','스톤패널 A',q('9-1')],['9-2','스톤패널 A + B',q('9-2')],['9-3','스톤패널 B',q('9-3')]]},
-{id:'10',n:'10',t:'조명',type:'one',imgs:['g10'],o:[['10-1','1단계: 거실 우물천장 간접조명 + 감성조명',q('10-1')],['10-2','2단계: 1단계 + 다운라이트(거실, 욕실)',q('10-2')],['10-3','3단계: 2단계 + 다운라이트(침실1·2·3)',q('10-3')]],
- alt:[['10-4','1단계 (학습특화형용)',q('10-4')],['10-5','2단계 (학습특화형용)',q('10-5')],['10-6','3단계 (학습특화형용)',q('10-6')]]},
+{id:'10',n:'10',t:'조명',type:'one',imgs:['g10'],o:[['10-1','1단계: 거실 우물천장 간접조명 + 감성조명 + 아트월 다운라이트',q('10-1')],['10-2','2단계: 1단계 + 다운라이트(거실, 욕실)',q('10-2')],['10-3','3단계: 2단계 + 다운라이트(침실1·2·3)',q('10-3')]],
+ alt:[['10-4','1단계 (학습특화형용, 아트월 다운라이트 포함)',q('10-4')],['10-5','2단계 (학습특화형용)',q('10-5')],['10-6','3단계 (학습특화형용)',q('10-6')]]},
 {id:'11',n:'11',t:'욕실 특화 (욕실1·2 함께)',type:'one',imgs:['g11a','g11b'],desc:'하부장형 세면대 + 비데 + 무광 수전. 욕실 하나만은 못 골라요.',o:[['11','욕실특화',q('11')]]},
 {id:'12',n:'12',t:'시스템선반',type:'multi',imgs:['g12a','g12b'],o:[['12-1','현관창고 시스템선반',q('12-1')],['12-2','팬트리 시스템선반',q('12-2')]]},
 {id:'13',n:'13',t:'인덕션 3구',type:'one',imgs:['g13'],o:[['13','인덕션 3구',q('13')]]},
@@ -158,6 +162,7 @@ function blocked(c){ // 막힌 이유 반환
  if(c=='14-4'&&!S.has('A'))return '공간확장형(A)을 골라야 고를 수 있어요';
  if(c=='14-5'&&!S.has('7-4'))return '학습특화형(7-4)을 골라야 고를 수 있어요';
  if(['14-1','14-2','14-3'].includes(c)&&S.has('7-4'))return '학습특화형이면 14-5를 골라요';
+ if(['14-2','14-3'].includes(c)&&S.has('A'))return '공간확장형이면 침실2·3이 한 방이라 14-1이나 14-4(통합형)를 골라요';
  return '';
 }
 function fix(){ // 규칙 위반 자동 해제
@@ -230,7 +235,7 @@ function summary(){
  document.getElementById('sumtable').innerHTML=h;document.getElementById('stot').textContent=f(t);
 }
 const PR={min:['1-1','4-1','13'],mid:['1-1','4-1','13','6','14-1'],pop:['1-1','4-1','6','13','14-3'],full:['1-1','4-1','6','13','14-3','2','11','10-2','8-2','12-1','12-2'],none:[]};
-function preset(p){S.clear();PR[p].forEach(c=>S.add(c));fix();render();toast({min:'최소형',mid:'실속형',pop:'많이 고르는 묶음',full:'풀옵션 예시',none:'전체 해제'}[p]+'을 적용했어요')}
+function preset(p){S.clear();PR[p].forEach(c=>S.add(c));fix();render();toast({min:'최소형',mid:'실속형',pop:'추천 묶음 예시',full:'풀옵션 예시',none:'전체 해제'}[p]+'을 적용했어요')}
 document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>preset(b.dataset.p));
 function saved(t){try{return JSON.parse(localStorage.getItem(t.key)||'[]').filter(c=>t.price[c]!=null)}catch(e){return []}}
 function home(){
@@ -248,7 +253,7 @@ function open_(k){
  document.getElementById('htitle').textContent=TY.name+' 유상옵션 선택기';
  document.getElementById('hsub').textContent=`평면도 숫자를 누르면 옵션 그림이 열려요. 고르면 아래에서 합계가 바로 계산돼요. (가격: ${TY.src}, 만원)`;
  document.title=TY.name+' 유상옵션 선택기';document.getElementById('stype').textContent=TY.name;
- document.getElementById('notes').innerHTML=`· 이 선택기는 참고용이에요. 실제 선택은 계약 후 옵션 계약서로 해요.<br>· 마이너스옵션(${TY.minus} 할인)을 고르면 위 옵션과 공간확장형을 전부 고를 수 없어요.<br>· 바닥(8), 스톤패널(9), 시스템에어컨(14)은 팸플릿에 비교 그림이 없어서 위치 그림과 견본 사진으로 대신했어요.<br>· ${TY.model}.`+(TY.extra?`<br>· ${TY.extra}`:'');
+ document.getElementById('notes').innerHTML=`· 가격 근거: ${sr('opt',TY.src,k)}<br>· 이 선택기는 참고용이에요. 실제 선택은 계약 후 옵션 계약서로 해요.<br>· ${sr('minus','마이너스옵션',k)}(${TY.minus} 할인)을 고르면 위 옵션과 공간확장형을 전부 고를 수 없어요.<br>· 바닥(8), 스톤패널(9), 시스템에어컨(14)은 팸플릿에 비교 그림이 없어서 위치 그림과 견본 사진으로 대신했어요.<br>· ${TY.model}.`+(TY.extra?`<br>· ${TY.extra}`:'');
  build();render();
 }
 // ===== 모델하우스 체크리스트 / 대출 정리 =====
@@ -268,25 +273,25 @@ const TD={
 };
 function CL(k){const t=T[k],d=TD[k];return [
  {h:'내가 적은 확인사항',items:[
-  ['m1','① 고층·저층 확인','동·호수는 당첨 후 무작위 배정이라 고를 수 없어요. "어느 층이 걸려도 계약할지"를 미리 정해 두세요. 1층과 10층 이상은 분양가가 약 3,500만원 차이 나요. 저층은 필로티·보행로 시선과 1층 주변 소음을 보세요.'],
+  ['m1','① 고층·저층 확인','동·호수는 당첨 후 무작위 배정이라 고를 수 없어요. "어느 층이 걸려도 계약할지"를 미리 정해 두세요. 1층과 10층 이상은 분양가가 약 3,500만원 차이 나요. 저층은 필로티·보행로 시선과 1층 주변 소음을 보세요.','floor'],
   ['m2','② 단지 모형 꼼꼼히 보기 (남향) + 채광·조망','우리 타입이 들어가는 동과 라인(1·2·3호)이 어느 쪽을 보는지, 앞 동과 거리를 모형에서 사진으로 남기세요. 라인별 향은 상담사에게도 물어보세요.'],
-  ['m3a','③-1 유상옵션: 조명','1~3단계 '+rng(t,'10-1','10-3')+'. 전시세대 조명이 기본인지 옵션인지 물어보세요.'],
-  ['m3b','③-2 유상옵션: 붙박이장','침실1 슬라이딩 '+rng(t,'6')+', 침실2·3 각 '+rng(t,'7-1')+'. 문 열리는 방향과 침대 자리 같이 보기.'],
-  ['m3c','③-3 유상옵션: 현관중문','3연동 '+rng(t,'1-1')+'. 현관 폭이 좁아지지 않는지, 유모차·자전거 둘 자리.'],
-  ['m3d','③-4 유상옵션: 드레스룸','분리형 드레스룸 '+rng(t,'5')+'. 파우더 공간 크기, 문 유무.'],
-  ['m3e','③-5 유상옵션: 시스템에어컨','2~4대 '+rng(t,'14-1','14-3')+'. 고르면 기본 냉매배관(거실+침실1)은 시공 안 돼요. 실외기 위치·소음도 물어보기.'],
-  ['m3f','③-6 유상옵션: 냉장고장','김치냉장고장 '+rng(t,'4-1')+' / 키큰장 '+rng(t,'4-2')+'. 우리 냉장고(가로×높이×깊이)가 들어가는지 줄자로 재기.'],
+  ['m3a','③-1 유상옵션: 조명','1~3단계 '+rng(t,'10-1','10-3')+'. 전시세대 조명이 기본인지 옵션인지 물어보세요.','opt'],
+  ['m3b','③-2 유상옵션: 붙박이장','침실1 슬라이딩 '+rng(t,'6')+', 침실2·3 각 '+rng(t,'7-1')+'. 문 열리는 방향과 침대 자리 같이 보기.','opt'],
+  ['m3c','③-3 유상옵션: 현관중문','3연동 '+rng(t,'1-1')+'. 현관 폭이 좁아지지 않는지, 유모차·자전거 둘 자리.','opt'],
+  ['m3d','③-4 유상옵션: 드레스룸','분리형 드레스룸 '+rng(t,'5')+'. 파우더 공간 크기, 문 유무.','opt'],
+  ['m3e','③-5 유상옵션: 시스템에어컨','2~4대 '+rng(t,'14-1','14-3')+'. 고르면 기본 냉매배관(거실+침실1)은 시공 안 돼요. 실외기 위치·소음도 물어보기.','opt'],
+  ['m3f','③-6 유상옵션: 냉장고장','김치냉장고장 '+rng(t,'4-1')+' / 키큰장 '+rng(t,'4-2')+'. 우리 냉장고(가로×높이×깊이)가 들어가는지 줄자로 재기.','opt'],
   ['m4','④ 서비스면적(발코니)·마감재','발코니 확장은 전 세대 의무예요. 기본 바닥은 강화합판마루(륨카펫 무상 선택), 거실 1면 아트월은 포세린타일이에요. 전시품에 붙은 "옵션" 표시를 확인하세요.'],
-  ['m5','⑤ 벽간·층간 소음',d.noise+'. 옆집과 맞닿은 벽이 콘크리트인지, 바닥 완충재 두께는 얼마인지 물어보세요.'],
+  ['m5','⑤ 벽간·층간 소음',d.noise+'. 옆집과 맞닿은 벽이 콘크리트인지, 바닥 완충재 두께는 얼마인지 물어보세요.','perf'],
   ['m6','⑥ 주방 환기 (맞통풍 구조인지)','주방 창과 다용도실 창, 거실 창이 마주 보는지, 후드 위치를 보세요.'],
   ['m7','⑦ 보일러 확인','보일러 위치(다용도실), 종류, 세탁기·건조기 둘 자리와 부딪히지 않는지.'],
   ['m8','⑧ 관리비 (커뮤니티 등)','예상 관리비, 입주 때 내는 관리비예치금 금액과 시기, 커뮤니티 운영비 포함 여부를 물어보세요.'],
-  ['m9','⑨ 주차',d.park+'. 차 2대면 불편할 수 있어요.'],
-  ['m10','⑩ 중도금 무이자?','공고에 "무이자" 조건은 없어요. 중도금 집단대출은 LH가 은행과 "협약 추진 중"이고, 은행·금리·이자 방식(후불제/매달 냄)은 아직 정해지지 않았어요(공고 1쪽). 언제 정해지는지 꼭 물어보세요.'],
+  ['m9','⑨ 주차',d.park+'. 차 2대면 불편할 수 있어요.','park'],
+  ['m10','⑩ 중도금 무이자?','공고에 "무이자" 조건은 없어요. 중도금 집단대출은 LH가 은행과 "협약 추진 중"이고, 은행·금리·이자 방식(후불제/매달 냄)은 아직 정해지지 않았어요(공고 1쪽). 언제 정해지는지 꼭 물어보세요.','jungdo'],
   ['m11','문 위치·크기','방문·현관문 폭, 문 여는 방향, 큰 가구가 들어가는지.'],
   ['m12','창 위치·크기','방마다 창 크기와 높이, 커튼 달 자리, 침대 머리 쪽에 창이 오는지.'],
   ['m13','콘센트·통신단자 위치','TV·공유기·책상·침대 옆 콘센트 위치를 사진으로 남기세요.'],
-  ['m14','소득 체크: 기준이 되는지 정확히 파악','신혼부부 특공 2인 가구 월평균 소득 기준: 100% 7,533,763원, 맞벌이 120% 9,040,516원. 상담사에게 "예비신혼부부는 두 사람 소득을 합치나요, 무엇으로 보나요(건강보험 보수월액·작년 원천징수)?"를 물어보세요.']
+  ['m14','소득 체크: 기준이 되는지 정확히 파악','신혼부부 특공 2인 가구 월평균 소득: 1단계(물량 70%)는 100% 7,533,763원, 맞벌이 120% 9,040,516원 이하. 이걸 넘어도 130% 9,793,892원(맞벌이 200% 15,067,526원) 이하면 2단계로 신청할 수 있어요. 상담사에게 "예비신혼부부는 두 사람 소득을 합치나요, 무엇으로 보나요(건강보험 보수월액·작년 원천징수)?"를 물어보세요.','income']
  ]},
  {h:'예비신혼부부로 넣을 때 물어볼 것',items:[
   ['p1','예비배우자(동완)가 S1이나 일반공급에 따로 넣으면 둘 다 부적격이 맞나요?','예비신혼부부는 둘 중 한 명만 신청해요.'],
@@ -324,8 +329,8 @@ function drawCheck(){
  const st=ld(ckey(),{c:{},m:{},free:''}),secs=CL(CK);let n=0,done=0;
  let h=`<div class="seg">${ORDER.map(k=>`<button data-k="${k}" class="${k==CK?'on':''}">${T[k].name}</button>`).join('')}</div>`;
  h+=`<div class="ckhead"><span id="ckcount"></span><button id="ckshare">메모 복사·공유</button></div>`;
- secs.forEach(s=>{h+=`<h2 class="ckh">${s.h}</h2>`;s.items.forEach(([id,t,tip])=>{n++;const on=!!st.c[id];if(on)done++;
-  h+=`<div class="ck ${on?'done':''}" data-id="${id}"><label class="ckl"><input type="checkbox" ${on?'checked':''}><span><b>${esc(t)}</b>${tip?`<small>${esc(tip)}</small>`:''}</span></label><textarea rows="1" placeholder="메모 (답, 상담사 이름, 날짜) · 아이패드는 펜으로 바로 써도 글자로 바뀌어요">${esc(st.m[id]||'')}</textarea></div>`})});
+ secs.forEach(s=>{h+=`<h2 class="ckh">${s.h}</h2>`;s.items.forEach(([id,t,tip,sk])=>{n++;const on=!!st.c[id];if(on)done++;
+  h+=`<div class="ck ${on?'done':''}" data-id="${id}"><label class="ckl"><input type="checkbox" ${on?'checked':''}><span><b>${esc(t)}</b>${tip?`<small>${esc(tip)}${sk?' '+sr(sk,'',CK):''}</small>`:''}</span></label><textarea rows="1" placeholder="메모 (답, 상담사 이름, 날짜) · 아이패드는 펜으로 바로 써도 글자로 바뀌어요">${esc(st.m[id]||'')}</textarea></div>`})});
  h+=`<h2 class="ckh">자유 메모</h2><div id="freebox" class="ck"><textarea id="free" rows="6" placeholder="자유롭게 적어 두세요 (사진 번호, 느낀 점 등)">${esc(st.free||'')}</textarea></div>
  <div class="note">· 상담 내용은 참고용이고 공고문이 우선이에요. 중요한 답은 상담사 이름과 날짜를 같이 적어 두세요.<br>· 최종 결정 전에는 LH 콜센터(1600-1004), 주택전시관(031-528-2224), 청약홈 청약자격확인으로 다시 확인하세요.<br>· 저장은 이 휴대폰(브라우저) 안에만 돼요. 다른 사람과 나누려면 "메모 복사·공유"를 누르세요.</div>`;
  const box=document.getElementById('check');box.innerHTML=h;
@@ -387,6 +392,39 @@ function openInk(k,title,done){
  ov.querySelector('[data-a=done]').onclick=()=>{save();ov.remove();document.body.style.overflow='';done&&done()};
 }
 
+// ----- 근거 보기 (수치를 누르면 출처·쪽수·확인 날짜) -----
+const SRC={
+ dsr:{t:'DSR 40% · 스트레스 DSR(수도권 3%)',b:'은행 주택담보대출은 1년 소득 중 모든 대출의 원리금이 40%를 넘으면 안 돼요(DSR). 한도를 계산할 때 앞으로 금리가 오를 것을 가정해 수도권·규제지역은 <b>스트레스 금리 3.0%</b>를 더해 계산해요(10·15 대책, 2025.10.16부터). 2026.07.01~12.31에도 수도권 3.0%, 지방 1.5%가 유지돼요. 2027년 이후 기준은 바뀔 수 있어요.',
+  l:[['헤럴드경제(다음) 2026.06.30 "지방 주담대, 하반기도 DSR 50%·스트레스금리 1.5%"','https://v.daum.net/v/9gu8Ptx2HD'],['뉴시스 2025.10.15 "가산금리 1.5%→3%"','https://mobile.newsis.com/view/NISX20251015_0003363513']],d:'2026.12.07'},
+ ltv:{t:'LTV 70%',b:'디딤돌·보금자리론·은행 주담대 모두 집값의 70%까지가 기본이에요(의정부는 2026.12 기준 비규제지역으로 확인). 59A 분양가 약 4.5억원이면 약 3.1~3.2억원까지.',l:[['TILNOTE 디딤돌 정리(2026.10)','https://tilnote.io/en/pages/6ae009c76c43f1ec9cf654a7']],f:'프로젝트 파일: 대출비교_은행상담준비_전세임대_S3_59A.pdf 3-3',d:'2026.12.05~06'},
+ dti:{t:'DTI 60%',b:'디딤돌과 보금자리론은 DSR 대신 DTI 60%를 봐요. 1년 소득 중 이 집 대출 원리금 + 다른 대출 이자가 60% 이하여야 해요.',l:[['TILNOTE 디딤돌 정리(2026.10)','https://tilnote.io/en/pages/6ae009c76c43f1ec9cf654a7']],d:'2026.12.06'},
+ didim:{t:'신혼부부 디딤돌 금리·한도',b:'부부합산 소득 7천만~8.5천만원 구간 금리: 10년 3.90%, 15년 4.00%, 20년 4.10%, 30년 4.15%. 신혼 우대 0.2%p는 대출 후 <b>최대 5년</b>만. 신혼 한도 3억2,000만원, 소득 8,500만원 이하, 순자산 5억1,100만원 이하, 집값 6억원 이하·85㎡ 이하. 단독 소득 예외는 +0.3%p.',
+  l:[['경기도 주거복지포털 디딤돌 금리표','https://housing.gg.go.kr/html/24208.do'],['TILNOTE 디딤돌 정리(2026.10)','https://tilnote.io/en/pages/6ae009c76c43f1ec9cf654a7']],d:'2026.12.07'},
+ bogeum:{t:'보금자리론 금리',b:'2026년 12월 아낌e-보금자리론은 동결: <b>10년 5.00% ~ 50년 5.30%</b>. 우대(신혼 등) 최대 1.0%p. 15~40년 금리는 발표 기사에 없어서 20년 약 5.15%, 30년 약 5.2%로 추정했어요. 한도 3억6,000만원, LTV 70%, DTI 60%.',
+  l:[['파이낸셜뉴스 2026.12.02','https://www.fnnews.com/news/202612021541065016'],['SBS Biz 2026.11.02 (11월 0.1%p 인상)','https://biz.sbs.co.kr/amp/article/20000343687']],d:'2026.12.07'},
+ beotim:{t:'신혼부부 전용 버팀목',b:'수도권 한도 최대 2억5,000만원(보증금 80% 이내), 부부합산 소득 7,500만원 이하(넘으면 신청인 단독 예외 검토), 순자산 3억4,500만원 이하. 공개 금리표는 연 1.9~3.3%(소득·보증금 구간별). 단독 예외 가산금리는 공개 자료로 다시 확인하지 못했어요.<br><b>확인 전:</b> LH 매입임대Ⅱ(전세형) 보증금에 버팀목이 되는지는 아직 확인 전이에요. 일부 안내에는 "공공임대 거주 중이면 원칙적 제외" 문구가 있어요. 은행·HUG(1566-9009)에 꼭 물어보세요.',
+  l:[['당근 부동산 가이드 신혼 버팀목(2026.10.08 기준)','https://realty.daangn.com/guides/loans/newlywed-jeonse'],['make2t 신혼 버팀목 소득 기준(2026.10)','https://www.make2t.kr/2026/10/2026-newlywed-beotimmok-loan-income-limit.html']],f:'전세임대 공고 PDF 13쪽(기금대출 목적물 변경 언급)',d:'2026.12.06'},
+ sinsaeng:{t:'신생아 특례 디딤돌',b:'대출 신청일 기준 <b>2년 안에 출산</b>한 가구. 연 1.8~4.5%, 최대 4억원, LTV 70%, 소득 부부합산 1억3,000만원(맞벌이 2억원) 이하, 집값 9억원 이하. 잔금 대출을 받는 날 기준이라 S3(입주 2030.01)는 2028.01 이후, S1(입주 2030.08)은 2028.08 이후 출산이면 돼요.',
+  l:[['make2t 신생아 특례 금리·한도(2026.10)','https://www.make2t.kr/2026/10/newborn-special-loan-rate-limit-comparison.html']],d:'2026.12.06'},
+ jungdo:{t:'중도금 집단대출 (무이자 아님)',b:'공고 1쪽: LH가 "금융기관과 중도금 집단대출 협약을 추진할 계획"이고 은행·금리·이자 방식은 아직 정해지지 않았어요. "무이자" 조건은 공고에 없어요. 정부 규제에 따라 알선이 제한될 수 있다고도 적혀 있어요. 중도금 대출은 DSR 계산에서 빠져요(파이낸셜뉴스 2026.12.03).',f:'S1·S3 입주자모집공고문 PDF 1쪽',d:'2026.12.06'},
+ order:{t:'전세임대 계약이 먼저인 이유',b:'분양권은 공급계약을 맺은 날부터 "주택 소유"로 봐요. 전세임대는 계약할 때까지 무주택이어야 해서, 분양 계약을 먼저 하면 전세임대 계약이 안 돼요. 전세임대 계약을 먼저 하면 분양 아파트 입주일까지 살 수 있어요(공고는 "계약 이후", Q&A는 "입주 후"라고 적어 LH 확인 필요).',f:'경기북부 신혼·신생아 매입임대Ⅱ 공고 PDF 3·14·15쪽, 같은 공고 Q&A Ⅰ-13, Ⅳ-7',d:'2026.12.06'},
+ income:{t:'신혼부부 특공 소득 기준 (2인 가구, 월평균)',b:'1단계(물량 70%): 100% <b>7,533,763원</b>, 맞벌이 120% <b>9,040,516원</b> 이하.<br>2단계(물량 30%): 130% <b>9,793,892원</b>, 맞벌이 200% <b>15,067,526원</b> 이하까지 신청할 수 있어요. 1단계 기준을 넘어도 130%(맞벌이 200%) 안이면 2단계로 넣을 수 있어요.',f:'S1·S3 입주자모집공고문 PDF 14쪽 <표4>',d:'2026.12.07 원문 확인'},
+ opt:k=>({t:T[k].name+' 옵션 가격',b:'추가선택품목 가격은 공고문 표의 천원 단위를 만원으로 옮겼어요(예: 1,660천원 = 166.0만원). 34개 가격 모두 2026.12.07에 공고 원문 PDF와 하나씩 대조해 일치를 확인했어요. 대금은 계약금 10%, 중도금 10%×6회, 잔금 30%.',f:T[k].src.replace('표','표 (선택품목 결정일 2027.03.22~23)'),d:'2026.12.07 원문 대조'}),
+ minus:k=>({t:'마이너스옵션 할인',b:T[k].name+': '+T[k].minus+'. 같은 층의 기본형 가격 − 마이너스옵션 가격으로 계산했어요. 고르면 공간선택·추가선택품목을 모두 못 골라요.',f:(k=='s1a'?'S1':'S3')+' 입주자모집공고문 PDF 4쪽(분양가표), 5쪽(마이너스옵션 주의사항)',d:'2026.12.06 원문 확인'}),
+ park:k=>({t:'주차',b:k=='s1a'?'S1: 총 425대(세대당 1.2대), 전기차 충전기 43대(급속 5, 완속 38).':'S3: 총 653대(세대당 1.2대), 전기차 충전구역 66대.',f:(k=='s1a'?'S1':'S3')+' 입주자모집공고문 PDF 36쪽 주차 계획표',d:'2026.12.06 원문 확인'}),
+ perf:k=>({t:'소음 성능등급',b:k=='s1a'?'S1: 경량충격음 ★, 중량충격음 ★, 세대간 경계벽 차음 ★, 교통소음 ★★, 화장실 급배수 소음 ★★★.':'S3: 경량충격음 ★, 중량충격음 ★, 세대간 경계벽 차음 ★★, 교통소음 ★, 화장실 급배수 소음 ★★★.',f:(k=='s1a'?'S1':'S3')+' 입주자모집공고문 PDF 39쪽 "주택성능등급의 표시"',d:'2026.12.07 원문 확인'}),
+ floor:k=>({t:'층별 가격 차이',b:k=='s1a'?'S1 59A 기본형: 1층 4억1,258만원, 10층~최상층 4억4,807만원 → 약 3,549만원 차이.':(k=='s3b'?'S3 59B 기본형: 1층 4억1,246만원, 10층 이상 4억4,794만원 → 약 3,548만원 차이.':'S3 59A 기본형: 1층 4억1,280만원, 10층 이상 4억4,831만원 → 약 3,551만원 차이.'),f:(k=='s1a'?'S1':'S3')+' 입주자모집공고문 PDF 4쪽 분양가표',d:'2026.12.07 원문 확인'}),
+ tax:{t:'취득세',b:'6억원 이하·85㎡ 이하 주택은 취득세 1% + 지방교육세 0.1% = 약 1.1%(농어촌특별세 없음). 생애최초 감면은 조건과 한도가 있어 위택스·구청 세무과 확인이 필요해요.',f:'지방세법 기준',d:'2026.12.06'}
+};
+function srcOf(key,k){const s=SRC[key];return typeof s==='function'?s(k||CK||'s3a'):s}
+function sr(key,txt,k){return `<button type="button" class="sr" data-s="${key}"${k?` data-k="${k}"`:''}>${txt}<i>근거</i></button>`}
+function openSrc(key,k){const s=srcOf(key,k);if(!s)return;const ov=document.createElement('div');ov.className='srov';
+ ov.innerHTML=`<div class="srbox"><div class="srtop"><b>${s.t}</b><button class="srx" aria-label="닫기">✕</button></div><div class="srb">${s.b}</div>
+ ${s.f?`<div class="srf">📄 ${s.f}</div>`:''}${s.l?`<div class="srl">${s.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">🔗 ${n}</a>`).join('')}</div>`:''}
+ <div class="srd">확인 날짜: ${s.d}</div><div class="srd">최종 결정 전에는 LH 콜센터(1600-1004)·은행 상담으로 다시 확인하세요.</div></div>`;
+ document.body.appendChild(ov);const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};ov.querySelector('.srx').onclick=close}
+document.addEventListener('click',e=>{const b=e.target.closest('.sr');if(b){e.preventDefault();e.stopPropagation();openSrc(b.dataset.s,b.dataset.k)}},true);
+
 function grow(ta){ta.style.height='auto';ta.style.height=Math.max(ta.scrollHeight,38)+'px'}
 function shareText(tx){if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(()=>toast('복사했어요. 카톡 등에 붙여넣기 하세요')).catch(()=>toast('복사가 안 됐어요'))}else toast('이 브라우저는 복사를 지원하지 않아요')}
 // ----- 대출 -----
@@ -417,40 +455,40 @@ const LQ=[
 ];
 const GL=[
  ['대출 기본',[['원금','은행에서 빌린 돈 그 자체'],['이자 / 금리','빌린 값으로 내는 돈. 금리는 1년 기준 비율. 1억원을 연 4%면 1년 이자 400만원'],['고정금리','정해진 기간 동안 이자율이 안 변해요(휴대폰 약정 요금제처럼)'],['변동금리','시장 금리에 따라 몇 달마다 바뀌어요. 버팀목이 변동이에요'],['우대금리','조건을 맞추면 깎아 주는 이자. 신혼이면 디딤돌 0.2%p 할인'],['%p','퍼센트끼리의 차이. 4%→3.5%면 0.5%p 내려간 것'],['원리금 균등상환','원금+이자를 매달 같은 금액으로 갚아요(디딤돌·보금자리론)'],['만기일시상환','평소엔 이자만, 끝날 때 원금을 한 번에(버팀목)'],['중도상환수수료','약속보다 일찍 갚을 때 내는 수수료']]],
- ['얼마까지 빌려주나',[['LTV','집값의 몇 %까지 빌려주는지. 70%면 4억5천만원 집은 약 3억1,500만원까지'],['DTI','1년 소득 중 이 집 대출 원리금 + 다른 대출 이자 비율. 디딤돌·보금자리론은 60%까지'],['DSR','1년 소득 중 모든 대출의 원리금 비율. 은행 주담대는 40%. 카드론·신용대출도 다 들어가요'],['스트레스 DSR','금리가 오를 걸 미리 가정해 한도를 더 줄여 계산(수도권 +1.5%p)'],['순자산','가진 것 − 빚. 버팀목은 3억4,500만원 이하'],['신용점수','연체하면 내려가서 이자가 올라가요']]],
- ['집 사는 과정',[['계약금','계약할 때 먼저 내는 돈(10%). 2027.03'],['중도금','집 짓는 동안 나눠 내는 돈. 10%씩 6번'],['중도금 집단대출','같은 아파트 계약자들이 단체로 받는 대출. LH가 은행을 정해요. DSR 심사 없음'],['이자후불제 / 자납','중도금 이자를 입주 때 한 번에(후불) 내는지, 매달(자납) 내는지. 법조타운은 아직 미정'],['잔금','입주할 때 내는 나머지 돈. 2030년'],['잔금대출(대환)','중도금 대출을 갚고 30년짜리 대출로 갈아타기'],['기금 융자 승계','LH가 나라에서 빌린 돈(59㎡ 5,500만원)을 이어받아 갚는 것'],['분양권','아직 안 지어진 집을 받을 권리. 청약·임대에서는 "집이 있는 것"으로 봐요'],['취득세','집을 사면 내는 세금. 6억원 이하는 약 1.1%']]],
+ ['얼마까지 빌려주나',[['LTV','집값의 몇 %까지 빌려주는지. 70%면 4억5천만원 집은 약 3억1,500만원까지','ltv'],['DTI','1년 소득 중 이 집 대출 원리금 + 다른 대출 이자 비율. 디딤돌·보금자리론은 60%까지','dti'],['DSR','1년 소득 중 모든 대출의 원리금 비율. 은행 주담대는 40%. 카드론·신용대출도 다 들어가요','dsr'],['스트레스 DSR','금리가 오를 걸 미리 가정해 한도를 더 줄여 계산. 수도권은 스트레스 금리 3%를 더해 계산(2025.10.16부터)','dsr'],['순자산','가진 것 − 빚. 버팀목은 3억4,500만원 이하','beotim'],['신용점수','연체하면 내려가서 이자가 올라가요']]],
+ ['집 사는 과정',[['계약금','계약할 때 먼저 내는 돈(10%). 2027.03'],['중도금','집 짓는 동안 나눠 내는 돈. 10%씩 6번'],['중도금 집단대출','같은 아파트 계약자들이 단체로 받는 대출. LH가 은행을 정해요. DSR 심사 없음','jungdo'],['이자후불제 / 자납','중도금 이자를 입주 때 한 번에(후불) 내는지, 매달(자납) 내는지. 법조타운은 아직 미정'],['잔금','입주할 때 내는 나머지 돈. 2030년'],['잔금대출(대환)','중도금 대출을 갚고 30년짜리 대출로 갈아타기'],['기금 융자 승계','LH가 나라에서 빌린 돈(59㎡ 5,500만원)을 이어받아 갚는 것'],['분양권','아직 안 지어진 집을 받을 권리. 청약·임대에서는 "집이 있는 것"으로 봐요'],['취득세','집을 사면 내는 세금. 6억원 이하는 약 1.1%','tax']]],
  ['전세(임대) 관련',[['보증금','살 동안 맡기고 나갈 때 돌려받는 돈'],['버팀목 대출','나라 돈으로 해 주는 싼 전세 대출. 신혼 전용은 최대 2억5,000만원'],['전입신고','이사 왔다고 동사무소에 알리는 것'],['확정일자','계약서에 계약 날짜 도장. 보증금을 지키는 증거'],['HUG / HF','주택도시보증공사(1566-9009) / 한국주택금융공사(1688-8114)']]]
 ];
 function openLoan(){
  show('loan');document.getElementById('htitle').textContent='우리 집 대출 정리';
- document.getElementById('hsub').textContent='우리한테 유리한 대출 조합과 은행에 물어볼 것 (금리는 2026.12.05~06 확인 값)';
+ document.getElementById('hsub').textContent='우리한테 유리한 대출 조합과 은행에 물어볼 것 (금리는 2026.12.07 확인 값, 밑줄 친 숫자를 누르면 근거가 나와요)';
  document.title='우리 집 대출 정리';
  let h=`<div class="card0"><h2>한눈에: 우리는 집을 두 번 옮겨요</h2><table>
  <tr><th>언제</th><th>무슨 일</th><th>돈은 어떻게</th></tr>
- <tr><td>2027년 봄</td><td>LH 전세임대 집에 들어가요(뽑히면)</td><td>보증금 80%는 버팀목, 20%는 우리 돈</td></tr>
+ <tr><td>2027년 봄</td><td>LH 전세임대 집에 들어가요(뽑히면)</td><td>보증금 80%는 버팀목(${sr('beotim','되는지 확인 전')}), 20%는 우리 돈</td></tr>
  <tr><td>2027.03 ~ 2029.08</td><td>아파트 짓는 동안 나눠서 내요</td><td>계약금 10%는 우리 돈, 중도금 60%는 중도금 대출</td></tr>
  <tr><td>2030년 입주</td><td>아파트로 이사, 전세 보증금 돌려받음</td><td>잔금 + 중도금 대출을 디딤돌 하나로 바꿔 30년 동안 갚아요</td></tr></table></div>
- <div class="warn"><b>제일 중요한 순서 규칙</b><br>두 곳 다 되면 <b>전세임대 계약을 먼저</b>, 그다음 아파트 계약(2027.03.25~03.31)을 해요. 아파트 계약을 먼저 하면 분양권 때문에 "집 있는 사람"이 되어 전세임대에 못 들어가요(전세임대 공고 3쪽, LH Q&A Ⅰ-13).</div>
+ <div class="warn"><b>제일 중요한 순서 규칙</b> ${sr('order','')}<br>두 곳 다 되면 <b>전세임대 계약을 먼저</b>, 그다음 아파트 계약(2027.03.25~03.31)을 해요. 아파트 계약을 먼저 하면 분양권 때문에 "집 있는 사람"이 되어 전세임대에 못 들어가요(전세임대 공고 3쪽, LH Q&A Ⅰ-13).</div>
  <h2 class="ckh">우리한테 제일 유리한 조합</h2>
  <div class="steps">
- <div class="step"><div class="sn">1</div><div><b>전세임대 보증금 → 신혼부부 전용 버팀목</b> (여자친구 명의)<br>연 약 3.4~3.5% · 1억원 빌리면 이자 월 약 29만원<small>나라 돈이라 은행보다 1%p 넘게 싸요. 두 사람 소득 합계(약 8,076만원)가 기준 7,500만원을 넘어서, 여자친구 단독 소득 예외로 신청(금리 +0.3%p).</small></div></div>
- <div class="step"><div class="sn">2</div><div><b>중도금 → LH가 정하는 중도금 집단대출</b><br>금리·은행 아직 미정 · 5%라면 입주까지 이자 약 1,900만원<small>고를 수는 없지만 DSR 심사를 하지 않아요. 계약금은 꼭 모은 돈으로! 신용대출을 쓰면 나중 큰 대출 한도가 줄어요.</small></div></div>
- <div class="step"><div class="sn">3</div><div><b>2030 잔금 → 신혼부부 디딤돌</b> (1순위)<br>30년 연 약 3.95%(처음 5년, 이후 4.15%) · 최대 3억2,000만원 · 3.2억 30년이면 월 약 152만원<small>지금 있는 집 대출 중 가장 싸요. 신혼 우대 0.2%p는 처음 5년만이에요. 소득이 8,500만원을 넘으면 단독 예외(+0.3%p).</small></div></div>
- <div class="step alt"><div class="sn">대안</div><div><b>디딤돌이 안 되면 → 보금자리론</b><br>연 5.00%(10년)~5.30%(50년) 고정, 30년은 약 5.2% · 최대 3억6,000만원 · 3억1,400만원 30년이면 월 약 172만원<small>조금 비싸지만 정한 기간 동안 이자가 변하지 않아요. 신혼 등 우대(최대 1.0%p)를 받으면 낮아질 수 있어요. (2026년 12월 금리, 2026.12.07 확인)</small></div></div>
- <div class="step good"><div class="sn">＋</div><div><b>더 좋아지는 경우: 2028.01 이후 아기가 태어나면</b><br>2030년 잔금 때 신생아 특례 디딤돌(연 1.8~4.5%, 최대 4억원)을 쓸 수 있어요.</div></div>
+ <div class="step"><div class="sn">1</div><div><b>전세임대 보증금 → 신혼부부 전용 버팀목</b> (여자친구 명의)<br>${sr('beotim','연 약 3.0~3.6% 예상')} · 1억원 빌리면 이자 월 약 25~30만원<small><b style="color:#c0392b">확인 전:</b> LH 매입임대 전세형 보증금에 버팀목이 되는지 아직 확인 전이에요(은행 질문 1번). 되면 나라 돈이라 은행보다 1%p 정도 싸요. 두 사람 소득 합계(약 8,076만원)가 기준 7,500만원을 넘어서 여자친구 단독 소득 예외로 신청해야 하고, 가산금리가 붙을 수 있어요.</small></div></div>
+ <div class="step"><div class="sn">2</div><div><b>중도금 → LH가 정하는 중도금 집단대출</b><br>${sr('jungdo','금리·은행 아직 미정, 무이자 아님')} · 5%라면 입주까지 이자 약 1,900만원<small>고를 수는 없지만 DSR 심사를 하지 않아요. 계약금은 꼭 모은 돈으로! 신용대출을 쓰면 나중 큰 대출 한도가 줄어요.</small></div></div>
+ <div class="step"><div class="sn">3</div><div><b>2030 잔금 → 신혼부부 디딤돌</b> (1순위)<br>${sr('didim','30년 연 약 3.95%(처음 5년, 이후 4.15%)')} · 최대 3억2,000만원 · 3.2억 30년이면 월 약 152만원<small>지금 있는 집 대출 중 가장 싸요. 신혼 우대 0.2%p는 처음 5년만이에요. 소득이 8,500만원을 넘으면 단독 예외(+0.3%p).</small></div></div>
+ <div class="step alt"><div class="sn">대안</div><div><b>디딤돌이 안 되면 → 보금자리론</b><br>${sr('bogeum','연 5.00%(10년)~5.30%(50년) 고정, 30년은 약 5.2%')} · 최대 3억6,000만원 · 3억1,400만원 30년이면 월 약 172만원<small>조금 비싸지만 정한 기간 동안 이자가 변하지 않아요. 신혼 등 우대(최대 1.0%p)를 받으면 낮아질 수 있어요. (2026년 12월 금리, 2026.12.07 확인)</small></div></div>
+ <div class="step good"><div class="sn">＋</div><div><b>더 좋아지는 경우: 잔금 대출 전 2년 안에 아기가 태어나면</b><br>${sr('sinsaeng','신생아 특례 디딤돌(연 1.8~4.5%, 최대 4억원)')}을 쓸 수 있어요. S3(입주 2030.01)는 2028.01 이후, S1(입주 2030.08)은 2028.08 이후 출산이 기준이에요.</div></div>
  </div>
  <h2 class="ckh">그래프: 빌린 돈 + 이자 = 다 갚을 때까지 내는 돈</h2>
  <div class="seg" id="yrseg">${[10,20,30].map(y=>`<button data-y="${y}" class="${y==30?'on':''}">${y}년 동안 갚기</button>`).join('')}</div>
  <div class="seg" id="amtseg">${[2,3,4].map(a=>`<button data-a="${a}" class="${a==3?'on':''}">${a}억 빌리면</button>`).join('')}</div>
  <div class="card0"><div class="lg2"><i style="background:#8fb3e8"></i>원금 <i style="background:#f0a050"></i>이자</div><div id="chart"></div>
- <div style="font-size:12px;color:#777;margin-top:6px">매달 같은 금액으로 갚는(원리금 균등) 계산이에요. 기간이 짧으면 매달 내는 돈은 많지만 이자 총액은 크게 줄어요.<br>· 신혼 디딤돌은 기간별 금리표(소득 7천~8.5천만원 구간)에서 신혼 우대 0.2%p를 뺐고, 우대는 처음 5년만이라 6년째부터 매달 내는 돈이 조금 늘어요. 단독 예외는 +0.3%p.<br>· 보금자리론은 12월 금리가 10년 5.00%, 50년 5.30%로만 발표돼서 20년·30년은 그 사이 값으로 추정했어요(우대 최대 1.0%p 전).<br>· 신생아 특례 3.0%는 범위(1.8~4.5%) 안의 예시, 은행 주담대는 가정 금리예요. 59A 기준 LTV 70%는 약 3.1~3.2억원이라 4억은 실제로 못 빌려요.<br>· 금리 확인: 2026.12.07 (디딤돌 금리표: 경기도 주거복지포털, 보금자리론: 파이낸셜뉴스 2026.12.02 기사).</div></div>
+ <div style="font-size:12px;color:#777;margin-top:6px">매달 같은 금액으로 갚는(원리금 균등) 계산이에요. 기간이 짧으면 매달 내는 돈은 많지만 이자 총액은 크게 줄어요.<br>· 신혼 디딤돌은 기간별 금리표(소득 7천~8.5천만원 구간)에서 신혼 우대 0.2%p를 뺐고, 우대는 처음 5년만이라 6년째부터 매달 내는 돈이 조금 늘어요. 단독 예외는 +0.3%p.<br>· 보금자리론은 12월 금리가 10년 5.00%, 50년 5.30%로만 발표돼서 20년·30년은 그 사이 값으로 추정했어요(우대 최대 1.0%p 전).<br>· 신생아 특례 3.0%는 범위(1.8~4.5%) 안의 예시, 은행 주담대는 가정 금리예요. 59A 기준 LTV 70%는 약 3.1~3.2억원이라 4억은 실제로 못 빌려요.<br>· 금리 확인: 2026.12.07 ${sr('didim','디딤돌 금리표')} ${sr('bogeum','보금자리론 금리')}</div></div>
  <div class="card0"><h2 id="cmph">기간별 한눈에 보기</h2><div id="cmp"></div></div>
  <div class="card0"><h2>전세임대 버팀목은 이자만 내요 (연 3.5% 가정)</h2><table><tr><th>빌린 돈</th><th class="r">매달 이자</th><th class="r">3년(2027~2030) 이자</th></tr>
  ${[7000,10000,14000].map(v=>`<tr><td>${man(v*10000)}</td><td class="r">약 ${Math.round(v*0.035/12)}만원</td><td class="r">약 ${Math.round(v*0.035*3).toLocaleString('ko-KR')}만원</td></tr>`).join('')}</table>
  <div style="font-size:12px;color:#777;margin-top:4px">나갈 때 LH에서 돌려받은 보증금으로 원금을 한 번에 갚아요.</div></div>
  <div class="card0"><h2>더 유리하게 만드는 습관</h2><ol class="tips"><li>전세임대는 보증금이 싼 집을 고르면 2027년 봄에 나가는 돈이 줄어요(8,405만원 집이면 우리 돈 약 1,681만원).</li><li>카드론·현금서비스·할부를 줄여요. 남은 빚이 많으면 2030년 대출 한도가 줄어요.</li><li>연체는 하루도 하지 않아요.</li><li>청약통장은 계약 전까지 깨지 않아요.</li><li>곧 쓸 돈(계약금·보증금)은 예금·파킹통장에. ETF 같은 투자는 3년 뒤 쓸 돈 중 일부만.</li></ol></div>
  <h2 class="ckh">은행·LH에 물어볼 것 <span id="lqc" class="cnt"></span></h2><div id="lq"></div>
- <h2 class="ckh">쉬운 용어 사전</h2>${GL.map(([g,a])=>`<details class="opt"><summary>${g}</summary><div class="body"><table>${a.map(([k,v])=>`<tr><td style="white-space:nowrap"><b>${k}</b></td><td>${v}</td></tr>`).join('')}</table></div></details>`).join('')}
+ <h2 class="ckh">쉬운 용어 사전</h2>${GL.map(([g,a])=>`<details class="opt"><summary>${g}</summary><div class="body"><table>${a.map(([k,v,sk])=>`<tr><td style="white-space:nowrap"><b>${k}</b></td><td>${v}${sk?' '+sr(sk,''):''}</td></tr>`).join('')}</table></div></details>`).join('')}
  <div class="note">· 금리·한도는 2026.12.05~06에 주택도시기금·주택금융공사 안내와 기사로 확인한 값이에요. 2030년 금리와 제도는 바뀔 수 있어요.<br>· 숫자는 S3 59A 10층 이상 기본형 기준이에요. 자세한 표는 프로젝트 파일 "대출비교_은행상담준비" PDF에 있어요.<br>· 결정 전에는 LH 콜센터(1600-1004), 주택도시보증공사(1566-9009), 주택금융공사(1688-8114), 은행 창구에서 꼭 확인하세요.</div>`;
  document.getElementById('loan').innerHTML=h;
  let A=3,Y=30;const mw=v=>Math.round(v/1e4).toLocaleString('ko-KR')+'만원';
